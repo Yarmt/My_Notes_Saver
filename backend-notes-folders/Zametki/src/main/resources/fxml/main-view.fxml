@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane fx:id="mainPane" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.zametki.app.controller.MainController"
+            style="-fx-font-family: 'Segoe UI'; -fx-font-size: 12;">
+
+    <!-- Левая боковая панель (Папки и Группы) -->
+    <left>
+        <VBox prefWidth="280" style="-fx-background-color: #ffffff; -fx-border-color: #e5e5e5; -fx-border-width: 0 1 0 0;">
+            <!-- Заголовок -->
+            <HBox spacing="10" style="-fx-padding: 15; -fx-background-color: #f5f5f5; -fx-border-color: #e5e5e5; -fx-border-width: 0 0 1 0;">
+                <Label text="Zametki" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #000000;" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnAddFolder" text="+" prefWidth="35" prefHeight="35"
+                        style="-fx-font-size: 16; -fx-background-color: #0088cc; -fx-text-fill: white; -fx-padding: 0;"/>
+            </HBox>
+
+            <!-- Список папок и групп -->
+            <TreeView fx:id="folderTreeView" VBox.vgrow="ALWAYS"
+                      style="-fx-font-size: 13; -fx-padding: 10; -fx-background-color: #ffffff;"/>
+
+            <!-- Нижняя панель (Параметры) -->
+            <HBox spacing="10" style="-fx-padding: 15; -fx-background-color: #f5f5f5; -fx-border-color: #e5e5e5; -fx-border-width: 1 0 0 0;">
+                <Button text="⚙" prefWidth="40" prefHeight="40" style="-fx-font-size: 16; -fx-background-color: #f5f5f5; -fx-border-color: #d0d0d0; -fx-border-width: 1;"/>
+                <Button text="ℹ" prefWidth="40" prefHeight="40" style="-fx-font-size: 16; -fx-background-color: #f5f5f5; -fx-border-color: #d0d0d0; -fx-border-width: 1;"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <!-- Центральная область (Область заметок) -->
+    <center>
+        <VBox style="-fx-background-color: #ffffff;">
+            <!-- Заголовок группы -->
+            <HBox spacing="15" style="-fx-padding: 20; -fx-background-color: #f5f5f5; -fx-border-color: #e5e5e5; -fx-border-width: 0 0 1 0;">
+                <Circle fx:id="groupIcon" radius="25" style="-fx-fill: #0088cc;"/>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label fx:id="groupName" text="Выберите группу" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #000000;"/>
+                    <Label fx:id="groupDescription" text="" style="-fx-font-size: 12; -fx-text-fill: #666666;"/>
+                </VBox>
+                <Button text="⋮" prefWidth="35" prefHeight="35" style="-fx-font-size: 16; -fx-background-color: transparent; -fx-text-fill: #666666;"/>
+            </HBox>
+
+            <!-- Область контента (Заметки) -->
+            <ScrollPane VBox.vgrow="ALWAYS" style="-fx-padding: 0; -fx-background-color: #ffffff;">
+                <VBox fx:id="notesContainer" spacing="10" style="-fx-padding: 15; -fx-background-color: #ffffff;">
+                    <Label text="Нет заметок. Создайте первую!" style="-fx-text-fill: #999999; -fx-font-size: 14;"/>
+                </VBox>
+            </ScrollPane>
+
+            <!-- Панель ввода (Как в Telegram) -->
+            <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #f5f5f5; -fx-border-color: #e5e5e5; -fx-border-width: 1 0 0 0;">
+                <!-- Кнопки действий -->
+                <HBox spacing="5">
+                    <Button text="📎" prefWidth="40" prefHeight="40" style="-fx-font-size: 16; -fx-background-color: #ffffff; -fx-border-color: #d0d0d0; -fx-border-width: 1; -fx-border-radius: 5;"/>
+                    <Button text="🎵" prefWidth="40" prefHeight="40" style="-fx-font-size: 16; -fx-background-color: #ffffff; -fx-border-color: #d0d0d0; -fx-border-width: 1; -fx-border-radius: 5;"/>
+                    <Button text="🎥" prefWidth="40" prefHeight="40" style="-fx-font-size: 16; -fx-background-color: #ffffff; -fx-border-color: #d0d0d0; -fx-border-width: 1; -fx-border-radius: 5;"/>
+                    <Button text="🖼" prefWidth="40" prefHeight="40" style="-fx-font-size: 16; -fx-background-color: #ffffff; -fx-border-color: #d0d0d0; -fx-border-width: 1; -fx-border-radius: 5;"/>
+                    <Button text="Тест" onAction="#onTestButton" style="-fx-background-color: red; -fx-text-fill: white;"/>
+
+                </HBox>
+
+                <!-- Текстовое поле и кнопка отправки -->
+                <HBox spacing="10">
+                    <TextArea fx:id="noteInput" prefRowCount="3" wrapText="true" HBox.hgrow="ALWAYS"
+                              style="-fx-font-size: 13; -fx-padding: 8; -fx-border-color: #d0d0d0; -fx-border-width: 1; -fx-border-radius: 5;"/>
+                    <VBox spacing="5">
+                        <Button fx:id="btnSendNote" text="Отправить" prefWidth="80" style="-fx-background-color: #0088cc; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10;"/>
+                        <Button text="Отложить" prefWidth="80" style="-fx-background-color: #f5f5f5; -fx-border-color: #d0d0d0; -fx-border-width: 1; -fx-padding: 10;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

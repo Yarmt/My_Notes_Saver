@@ -1,0 +1,55 @@
+2025-12-25 12:52:09.665 [JavaFX Application Thread] INFO  com.zametki.app.Main - Запуск приложения Zametki
+2025-12-25 12:52:09.959 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - === ИНИЦИАЛИЗАЦИЯ MAINCONTROLLER ===
+2025-12-25 12:52:09.960 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - Проверка FXML элементов...
+2025-12-25 12:52:09.960 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - folderTreeView: OK
+2025-12-25 12:52:09.961 [JavaFX Application Thread] ERROR c.z.app.controller.MainController - noteAreaVBox is NULL
+2025-12-25 12:52:09.961 [JavaFX Application Thread] ERROR c.z.app.controller.MainController - noteTextArea is NULL
+2025-12-25 12:52:09.961 [JavaFX Application Thread] ERROR c.z.app.controller.MainController - sendButton is NULL
+2025-12-25 12:52:09.961 [JavaFX Application Thread] ERROR c.z.app.controller.MainController - groupNameLabel is NULL
+2025-12-25 12:52:09.961 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - Инициализация репозиториев...
+2025-12-25 12:52:09.963 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - FolderRepository создан: true
+2025-12-25 12:52:09.965 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - GroupRepository создан: true
+2025-12-25 12:52:10.008 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - NoteRepository создан: true
+2025-12-25 12:52:10.008 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - Все репозитории инициализированы успешно
+2025-12-25 12:52:10.008 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - Начало загрузки папок...
+2025-12-25 12:52:10.009 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - Вызов folderRepository.getAllFolders()...
+2025-12-25 12:52:10.174 [JavaFX Application Thread] INFO  c.z.app.database.DatabaseConnection - Подключение к БД установлено: jdbc:sqlite:zametki_db.sqlite
+2025-12-25 12:52:10.180 [JavaFX Application Thread] ERROR c.z.app.database.DatabaseConnection - Ошибка при инициализации БД
+org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (near "CREATE": syntax error)
+	at org.sqlite.core.DB.newSQLException(DB.java:1179)
+	at org.sqlite.core.DB.newSQLException(DB.java:1190)
+	at org.sqlite.core.DB.throwex(DB.java:1150)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:132)
+	at org.sqlite.core.DB.prepare(DB.java:264)
+	at org.sqlite.jdbc3.JDBC3Statement.lambda$execute$0(JDBC3Statement.java:54)
+	at org.sqlite.jdbc3.JDBC3Statement.withConnectionTimeout(JDBC3Statement.java:454)
+	at org.sqlite.jdbc3.JDBC3Statement.execute(JDBC3Statement.java:43)
+	at com.zametki.app.database.DatabaseConnection.initializeDatabase(DatabaseConnection.java:36)
+	at com.zametki.app.database.DatabaseConnection.getConnection(DatabaseConnection.java:25)
+	at com.zametki.app.repository.FolderRepository.getAllFolders(FolderRepository.java:51)
+	at com.zametki.app.controller.MainController.loadFolders(MainController.java:205)
+	at com.zametki.app.controller.MainController.initialize(MainController.java:99)
+	at javafx.fxml@20.0.2/javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2670)
+	at javafx.fxml@20.0.2/javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2563)
+	at javafx.fxml@20.0.2/javafx.fxml.FXMLLoader.load(FXMLLoader.java:2531)
+	at com.zametki.app.Main.start(Main.java:25)
+	at javafx.graphics@20.0.2/com.sun.javafx.application.LauncherImpl.lambda$launchApplication1$9(LauncherImpl.java:839)
+	at javafx.graphics@20.0.2/com.sun.javafx.application.PlatformImpl.lambda$runAndWait$12(PlatformImpl.java:483)
+	at javafx.graphics@20.0.2/com.sun.javafx.application.PlatformImpl.lambda$runLater$10(PlatformImpl.java:456)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at javafx.graphics@20.0.2/com.sun.javafx.application.PlatformImpl.lambda$runLater$11(PlatformImpl.java:455)
+	at javafx.graphics@20.0.2/com.sun.glass.ui.InvokeLaterDispatcher$Future.run(InvokeLaterDispatcher.java:95)
+	at javafx.graphics@20.0.2/com.sun.glass.ui.win.WinApplication._runLoop(Native Method)
+	at javafx.graphics@20.0.2/com.sun.glass.ui.win.WinApplication.lambda$runLoop$3(WinApplication.java:185)
+	at java.base/java.lang.Thread.run(Thread.java:1575)
+2025-12-25 12:52:10.199 [JavaFX Application Thread] INFO  c.z.app.repository.FolderRepository - Получено папок: 4
+2025-12-25 12:52:10.200 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - Получено папок: 4
+2025-12-25 12:52:10.205 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - Добавлена папка: Тестовая папка
+2025-12-25 12:52:10.205 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - Добавлена папка: Тестовая папка
+2025-12-25 12:52:10.205 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - Добавлена папка: Тестовая папка
+2025-12-25 12:52:10.205 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - Добавлена папка: Тестовая папка
+2025-12-25 12:52:10.206 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - TreeView загружено успешно
+2025-12-25 12:52:10.207 [JavaFX Application Thread] INFO  c.z.app.controller.MainController - MainController инициализирован успешно
+2025-12-25 12:52:10.981 [JavaFX Application Thread] INFO  com.zametki.app.Main - Окно приложения открыто
+2025-12-25 12:52:22.010 [JavaFX Application Thread] INFO  com.zametki.app.Main - Завершение приложения
